@@ -10,4 +10,8 @@
     <string name="password">Password</string>
     <string name="show_password">Lihat Password</string>
     <string name="hide_password">Sembunyikan Password</string>
+    <string name="home_hewan">Katalog TernakKU</string>
+    <string name="entry_hewan">Tambah Hewan</string>
+    <string name="detail_hewan">Detail Hewan</string>
+    <string name="edit_hewan">Edit Hewan</string>
 </resources>
