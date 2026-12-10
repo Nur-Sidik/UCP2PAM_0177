@@ -129,3 +129,93 @@ fun HalamanDetail(
         }
     }
 }
+
+@Composable
+private fun DetailHewanBody(
+    hewan: DataHewan,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
+    val rupiah = NumberFormat.getCurrencyInstance(Locale("in", "ID")).format(hewan.harga)
+
+    Column(
+        modifier = modifier.padding(dimensionResource(R.dimen.padding_large)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_large))
+    ) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.padding_large)),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+            ) {
+                BarisDetailData(
+                    label = stringResource(R.string.label_id_hewan),
+                    nilai = "#${hewan.id}"
+                )
+                BarisDetailData(
+                    label = stringResource(R.string.label_nama_hewan),
+                    nilai = hewan.nama
+                )
+                BarisDetailData(
+                    label = stringResource(R.string.label_jenis),
+                    nilai = hewan.jenis
+                )
+                BarisDetailData(
+                    label = stringResource(R.string.label_tanggal_lahir),
+                    nilai = if (hewan.tanggalLahir.isNullOrBlank()) {
+                        stringResource(R.string.strip_kosong)
+                    } else {
+                        hewan.tanggalLahir
+                    }
+                )
+                BarisDetailData(
+                    label = stringResource(R.string.label_harga),
+                    nilai = rupiah
+                )
+                BarisDetailData(
+                    label = stringResource(R.string.label_status),
+                    nilai = stringResource(
+                        if (hewan.status == "tersedia") R.string.tersedia else R.string.terjual
+                    )
+                )
+            }
+        }
+
+        OutlinedButton(
+            onClick = { deleteConfirmationRequired = true },
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.hapus_data_ternak))
+        }
+
+        if (deleteConfirmationRequired) {
+            AlertDialog(
+                onDismissRequest = { deleteConfirmationRequired = false },
+                title = { Text(stringResource(R.string.attention)) },
+                text = { Text(stringResource(R.string.tanya)) },
+                dismissButton = {
+                    TextButton(onClick = { deleteConfirmationRequired = false }) {
+                        Text(stringResource(R.string.no))
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        deleteConfirmationRequired = false
+                        onDelete()
+                    }) {
+                        Text(stringResource(R.string.yes))
+                    }
+                }
+            )
+        }
+    }
+}
