@@ -14,4 +14,9 @@
     <string name="entry_hewan">Tambah Hewan</string>
     <string name="detail_hewan">Detail Hewan</string>
     <string name="edit_hewan">Edit Hewan</string>
+    <string name="halo_user">Halo, %1$s</string>
+    <string name="cari">Cari hewan</string>
+    <string name="clear_search">Hapus Pencarian</string>
+    <string name="nama">Nama Hewan*</string>
+    <string name="hint_nama">Contoh: Sapi Limousin A1</string>
 </resources>
