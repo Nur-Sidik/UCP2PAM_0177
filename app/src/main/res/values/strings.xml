@@ -19,4 +19,8 @@
     <string name="clear_search">Hapus Pencarian</string>
     <string name="nama">Nama Hewan*</string>
     <string name="hint_nama">Contoh: Sapi Limousin A1</string>
+    <string name="jenis">Jenis Hewan*</string>
+    <string name="hint_jenis">Contoh: Sapi, Kambing, Domba</string>
+    <string name="tanggal_lahir">Tanggal Lahir</string>
+    <string name="hint_tanggal_lahir">Ketuk untuk memilih tanggal</string>
 </resources>
