@@ -219,3 +219,16 @@ private fun DetailHewanBody(
         }
     }
 }
+
+@Composable
+private fun BarisDetailData(
+    label: String,
+    nilai: String,
+    modifier: Modifier = Modifier
+) {
+    Row(modifier = modifier.fillMaxWidth()) {
+        Text(text = label)
+        Spacer(modifier = Modifier.weight(1f))
+        Text(text = nilai, fontWeight = FontWeight.Bold)
+    }
+}
