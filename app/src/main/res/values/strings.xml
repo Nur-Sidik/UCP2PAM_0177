@@ -4,4 +4,10 @@
     <string name="login">Login</string>
     <string name="register">Daftar</string>
     <string name="logout">Logout</string>
+    <string name="refresh">Muat Ulang</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="show_password">Lihat Password</string>
+    <string name="hide_password">Sembunyikan Password</string>
 </resources>
