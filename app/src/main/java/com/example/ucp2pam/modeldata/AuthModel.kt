@@ -28,3 +28,9 @@ data class LoginResponse(
     val token: String = "",
     val user: UserData? = null
 )
+
+@Serializable
+data class RegisterResponse(
+    val message: String = "",
+    val data: UserData? = null
+)
