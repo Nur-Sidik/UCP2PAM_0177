@@ -92,3 +92,38 @@ fun HalamanEntry(
         )
     }
 }
+
+@Composable
+fun EntryHewanBody(
+    uiStateHewan: UIStateHewan,
+    onHewanValueChange: (DetailHewan) -> Unit,
+    onSaveClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    errorMessage: String? = null
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_large)),
+        modifier = modifier.padding(dimensionResource(R.dimen.padding_large))
+    ) {
+        FormInputHewan(
+            detailHewan = uiStateHewan.detailHewan,
+            onValueChange = onHewanValueChange,
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (!errorMessage.isNullOrBlank()) {
+            Text(
+                text = errorMessage,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+        Button(
+            onClick = onSaveClick,
+            enabled = uiStateHewan.isEntryValid,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(R.string.btn_submit))
+        }
+    }
+}
