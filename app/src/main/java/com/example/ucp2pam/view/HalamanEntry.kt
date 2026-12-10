@@ -127,3 +127,147 @@ fun EntryHewanBody(
         }
     }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FormInputHewan(
+    detailHewan: DetailHewan,
+    modifier: Modifier = Modifier,
+    onValueChange: (DetailHewan) -> Unit = {},
+    enabled: Boolean = true
+) {
+    var showDatePicker by remember { mutableStateOf(false) }
+
+    val datePickerState = rememberDatePickerState(
+        yearRange = 2024..2026,
+        selectableDates = object : SelectableDates {
+            override fun isSelectableYear(year: Int): Boolean {
+                return year in 2024..2026
+            }
+        }
+    )
+
+    if (showDatePicker) {
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let { millis ->
+                        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).apply {
+                            timeZone = TimeZone.getTimeZone("UTC")
+                        }
+                        onValueChange(detailHewan.copy(tanggalLahir = formatter.format(Date(millis))))
+                    }
+                    showDatePicker = false
+                }) {
+                    Text(stringResource(R.string.ok))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text(stringResource(R.string.batal))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+    ) {
+        OutlinedTextField(
+            value = detailHewan.nama,
+            onValueChange = { onValueChange(detailHewan.copy(nama = it)) },
+            label = { Text(stringResource(R.string.nama)) },
+            placeholder = { Text(stringResource(R.string.hint_nama)) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+            singleLine = true
+        )
+
+        OutlinedTextField(
+            value = detailHewan.jenis,
+            onValueChange = { onValueChange(detailHewan.copy(jenis = it)) },
+            label = { Text(stringResource(R.string.jenis)) },
+            placeholder = { Text(stringResource(R.string.hint_jenis)) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+            singleLine = true
+        )
+
+        Box(modifier = Modifier.fillMaxWidth()) {
+            OutlinedTextField(
+                value = detailHewan.tanggalLahir,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.tanggal_lahir)) },
+                placeholder = { Text(stringResource(R.string.hint_tanggal_lahir)) },
+                trailingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.CalendarMonth,
+                        contentDescription = stringResource(R.string.tanggal_lahir)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = enabled,
+                singleLine = true
+            )
+            if (enabled) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable { showDatePicker = true }
+                )
+            }
+        }
+
+        OutlinedTextField(
+            value = detailHewan.harga,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() }) {
+                    onValueChange(detailHewan.copy(harga = input))
+                }
+            },
+            label = { Text(stringResource(R.string.harga)) },
+            placeholder = { Text(stringResource(R.string.hint_harga)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+            singleLine = true
+        )
+
+        Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))) {
+            Text(
+                text = stringResource(R.string.status),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))) {
+                listOf("tersedia", "terjual").forEach { opsiStatus ->
+                    FilterChip(
+                        selected = detailHewan.status == opsiStatus,
+                        onClick = { if (enabled) onValueChange(detailHewan.copy(status = opsiStatus)) },
+                        label = {
+                            Text(
+                                text = stringResource(
+                                    if (opsiStatus == "tersedia") R.string.tersedia else R.string.terjual
+                                )
+                            )
+                        }
+                    )
+                }
+            }
+        }
+
+        if (enabled) {
+            Text(
+                text = stringResource(R.string.required_field),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        HorizontalDivider(thickness = 1.dp)
+    }
+}
