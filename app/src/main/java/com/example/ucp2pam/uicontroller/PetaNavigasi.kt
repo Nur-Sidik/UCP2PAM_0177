@@ -26,3 +26,67 @@ fun TernakApp(
 ) {
     HostNavigasi(navController = navController, modifier = modifier)
 }
+
+@Composable
+fun HostNavigasi(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
+    NavHost(
+        navController = navController,
+        startDestination = DestinasiLogin.route,
+        modifier = modifier
+    ) {
+        composable(DestinasiLogin.route) {
+            HalamanLogin(
+                onLoginSuccess = {
+                    navController.navigate(DestinasiHome.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(DestinasiHome.route) {
+            HalamanHome(
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemDetail = { id ->
+                    navController.navigate("${DestinasiDetail.route}/$id")
+                },
+                onLogout = {
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(DestinasiEntry.route) {
+            HalamanEntry(
+                navigateBack = { navController.popBackStack() }
+            )
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            HalamanDetail(
+                navigateToEditItem = { id ->
+                    navController.navigate("${DestinasiEdit.route}/$id")
+                },
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            HalamanEdit(
+                navigateBack = { navController.popBackStack() },
+                onNavigateUp = { navController.navigateUp() }
+            )
+        }
+    }
+}
