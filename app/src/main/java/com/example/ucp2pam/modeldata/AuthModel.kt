@@ -34,3 +34,9 @@ data class RegisterResponse(
     val message: String = "",
     val data: UserData? = null
 )
+
+@Serializable
+data class ErrorResponse(
+    val message: String = "Terjadi kesalahan",
+    val success: Boolean = false
+)
