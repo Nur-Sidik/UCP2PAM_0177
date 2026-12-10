@@ -28,4 +28,7 @@
     <string name="status">Status Ketersediaan*</string>
     <string name="required_field">*Wajib diisi</string>
     <string name="btn_submit">Simpan</string>
+    <string name="delete">Hapus</string>
+    <string name="hapus_data_ternak">Hapus Data Ternak</string>
+    <string name="back">Kembali</string>
 </resources>
