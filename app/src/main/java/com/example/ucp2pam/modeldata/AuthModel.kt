@@ -21,3 +21,10 @@ data class UserData(
     val username: String = "",
     val email: String = ""
 )
+
+@Serializable
+data class LoginResponse(
+    val message: String = "",
+    val token: String = "",
+    val user: UserData? = null
+)
