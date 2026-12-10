@@ -168,3 +168,65 @@ fun HalamanHome(
         }
     }
 }
+
+@Composable
+fun HomeStatusBody(
+    statusUiHewan: StatusUiHewan,
+    isSearching: Boolean,
+    onItemClick: (Int) -> Unit,
+    onDeleteClick: (DataHewan) -> Unit,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when (statusUiHewan) {
+        is StatusUiHewan.Loading -> {
+            Box(modifier = modifier, contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        }
+        is StatusUiHewan.Error -> {
+            Column(
+                modifier = modifier,
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = statusUiHewan.message,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium))
+                )
+                Button(onClick = retryAction) {
+                    Text(stringResource(R.string.retry))
+                }
+            }
+        }
+        is StatusUiHewan.Success -> {
+            if (statusUiHewan.hewan.isEmpty()) {
+                Box(modifier = modifier, contentAlignment = Alignment.Center) {
+                    Text(
+                        text = stringResource(
+                            if (isSearching) R.string.hasil_kosong else R.string.deskripsi_no_item
+                        ),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = modifier,
+                    contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.list_bottom_padding)),
+                    verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
+                ) {
+                    items(items = statusUiHewan.hewan, key = { it.id }) { hewan ->
+                        ItemHewanCard(
+                            hewan = hewan,
+                            onDeleteClick = { onDeleteClick(hewan) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onItemClick(hewan.id) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
