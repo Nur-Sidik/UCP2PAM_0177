@@ -15,3 +15,41 @@ interface ContainerApp {
     val repositoryKatalog: RepositoryKatalog
     val tokenManager: TokenManager
 }
+
+class DefaultContainerApp(context: Context) : ContainerApp {
+    // janlup ganti alamat IP ini sesuai dengan alamat IP di jaringan yang sama(laptop dan hp harus sama alamatnya)
+    private val baseUrl = "http://192.168.0.176:3000/api/v1/"
+
+    override val tokenManager: TokenManager by lazy {
+        TokenManager(context)
+    }
+
+    private val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+
+    private val klien = OkHttpClient.Builder()
+        .addInterceptor(AuthInterceptor(tokenManager))
+        .addInterceptor(logging)
+        .build()
+
+    private val jsonConfig = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+        isLenient = true
+    }
+
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .addConverterFactory(jsonConfig.asConverterFactory("application/json".toMediaType()))
+        .client(klien)
+        .build()
+
+    private val retrofitService: ServiceApiTernak by lazy {
+        retrofit.create(ServiceApiTernak::class.java)
+    }
+
+    override val repositoryKatalog: RepositoryKatalog by lazy {
+        JaringanRepositoryKatalog(retrofitService)
+    }
+}
