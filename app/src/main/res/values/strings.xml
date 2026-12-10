@@ -50,4 +50,8 @@
     <string name="batal">Batal</string>
     <string name="label_id_hewan">ID Hewan</string>
     <string name="label_nama_hewan">Nama Hewan</string>
+    <string name="label_jenis">Jenis</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir</string>
+    <string name="label_harga">Harga</string>
+    <string name="label_status">Status</string>
 </resources>
