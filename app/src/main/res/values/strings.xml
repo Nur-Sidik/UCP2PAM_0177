@@ -45,4 +45,9 @@
     <string name="registrasi_berhasil">Registrasi berhasil, silakan login</string>
     <string name="hasil_kosong">Hewan tidak ditemukan</string>
     <string name="tersedia">Tersedia</string>
+    <string name="terjual">Terjual</string>
+    <string name="ok">OK</string>
+    <string name="batal">Batal</string>
+    <string name="label_id_hewan">ID Hewan</string>
+    <string name="label_nama_hewan">Nama Hewan</string>
 </resources>
