@@ -7,4 +7,7 @@
     <dimen name="padding_extra_large">20dp</dimen>
     <dimen name="padding_screen">24dp</dimen>
     <dimen name="icon_logo_size">64dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="list_bottom_padding">80dp</dimen>
 </resources>
