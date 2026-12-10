@@ -35,4 +35,9 @@
     <string name="no">Tidak</string>
     <string name="retry">Coba Lagi</string>
     <string name="gagal">Gagal memuat data</string>
+    <string name="attention">Perhatian!</string>
+    <string name="tanya">Apakah yakin akan menghapus data ini?</string>
+    <string name="deskripsi_no_item">Tidak ada data hewan. Tap + untuk menambah data</string>
+    <string name="belum_punya_akun">Belum punya akun? Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun? Login</string>
 </resources>
