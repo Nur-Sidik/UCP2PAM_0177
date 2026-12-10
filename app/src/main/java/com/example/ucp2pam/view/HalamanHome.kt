@@ -230,3 +230,97 @@ fun HomeStatusBody(
         }
     }
 }
+
+@Composable
+fun ItemHewanCard(
+    hewan: DataHewan,
+    onDeleteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var deleteConfirmationRequired by remember { mutableStateOf(false) }
+    val rupiah = remember(hewan.harga) {
+        NumberFormat.getCurrencyInstance(Locale("in", "ID")).format(hewan.harga)
+    }
+
+    Card(
+        modifier = modifier,
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(dimensionResource(R.dimen.padding_large)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))
+            ) {
+                Text(
+                    text = hewan.nama,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = stringResource(R.string.format_jenis, hewan.jenis),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                if (!hewan.tanggalLahir.isNullOrBlank()) {
+                    Text(
+                        text = stringResource(R.string.format_lahir, hewan.tanggalLahir),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Text(
+                    text = rupiah,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                AssistChip(
+                    onClick = {},
+                    label = {
+                        Text(
+                            text = stringResource(
+                                if (hewan.status == "tersedia") R.string.tersedia else R.string.terjual
+                            )
+                        )
+                    }
+                )
+                IconButton(onClick = { deleteConfirmationRequired = true }) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.delete),
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+        }
+    }
+
+    if (deleteConfirmationRequired) {
+        AlertDialog(
+            onDismissRequest = { deleteConfirmationRequired = false },
+            title = { Text(stringResource(R.string.attention)) },
+            text = { Text(stringResource(R.string.tanya)) },
+            dismissButton = {
+                TextButton(onClick = { deleteConfirmationRequired = false }) {
+                    Text(stringResource(R.string.no))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    deleteConfirmationRequired = false
+                    onDeleteClick()
+                }) {
+                    Text(stringResource(R.string.yes))
+                }
+            }
+        )
+    }
+}
