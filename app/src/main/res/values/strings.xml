@@ -40,4 +40,9 @@
     <string name="deskripsi_no_item">Tidak ada data hewan. Tap + untuk menambah data</string>
     <string name="belum_punya_akun">Belum punya akun? Daftar</string>
     <string name="sudah_punya_akun">Sudah punya akun? Login</string>
+    <string name="memproses">Memproses...</string>
+    <string name="hint_register">Username minimal 3 karakter tanpa spasi, password minimal 8 karakter</string>
+    <string name="registrasi_berhasil">Registrasi berhasil, silakan login</string>
+    <string name="hasil_kosong">Hewan tidak ditemukan</string>
+    <string name="tersedia">Tersedia</string>
 </resources>
